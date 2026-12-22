@@ -1,0 +1,51 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="card">
+        <h1>Gerador de Senhas</h1>
+        <p class="sub">Gerar uma senha forte.Verifique qualquer senha.</p>
+
+        <div class="output">
+            <input id="password" value="{{ senha }}" readonly>
+            <button  type="button" id="copy">Copiar</button>
+        </div>
+        <form method="POST">
+            <label>Comprimento da senha: <b id="len-value">16</b></label>
+            <input id="length" name="length" type="range" min="8" max="32" value="{{ length or 16 }}"
+                oninput="document.getElementById('len-value').textContent = this.value">
+
+             <div class="medidor">
+            <div id="bar" class="bar s{{score}}"></div>
+            </div>
+            <p id="label" class="label s{{score}}">Força da senha: <b>{{ etiqueta }}</b></p>
+
+            <div class="options">
+                <label><input id="lower" type="checkbox" checked> Incluir letras minúsculas</label>
+                <label><input id="upper" type="checkbox" checked> Incluir letras maiúsculas</label>
+                <label><input id="digits" type="checkbox" checked> Incluir dígitos</label>
+                <label><input id="symbols" type="checkbox" checked> Incluir símbolos</label>
+            </div>
+            <button type="submit" class="primary">Gerar Senha</button>
+        </form>
+        <h2>Verificador de Senhas</h2>
+        <form id="form-verificar">
+        <input id="test" type="text" placeholder="Digite a senha para verificar">
+        <button type="submit" class="primary">verificar</button>
+        
+        <div class="medidor">
+            <div id="verify_bar" class="bar"></div>
+        </div>
+        <p id="resultado-verificador" class="label"></p>
+        </form>    
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
+
+
